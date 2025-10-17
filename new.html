@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Grampanchayat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #00b4db, #0083b0);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 15px 30px;
+      background: rgba(0, 0, 0, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      animation: fadeInDown 2s ease;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffeb3b;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      animation: slideIn 2s ease forwards;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #ff9800;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      animation: bounce 2s infinite;
+    }
+
+    .btn:hover {
+      background: #e68900;
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes slideIn { from {transform:translateX(-100%);} to {transform:translateX(0);} }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s, background 0.3s;
+      animation: fadeInUp 2s ease forwards;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+      color: #ffeb3b;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      position: relative;
+    }
+
+    footer p { font-size: 0.9rem; }
+
+    .floating {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      bottom: -60px;
+      animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    .floating:nth-child(1) { left: 20%; animation-duration: 8s; }
+    .floating:nth-child(2) { left: 50%; animation-duration: 10s; }
+    .floating:nth-child(3) { left: 80%; animation-duration: 12s; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Digital Grampanchayat</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Welcome to Digital Governance</h2>
+    <p>Empowering rural India with technology, transparency, and development through a smart and digital Grampanchayat system.</p>
+    <button class="btn">Explore Services</button>
+  </section>
+
+  <section class="dashboard" id="dashboard">
+    <div class="card"><h3>पाणीपट्टी</h3><p>घरगुती / शेत पाणीपट्टी ऑनलाइन भरा.</p></div>
+    <div class="card"><h3>सातबारा (7/12)</h3><p>आपल्या जमिनीचा 7/12 उतारा पहा / डाउनलोड करा.</p></div>
+    <div class="card"><h3>घरपाळा कर</h3><p>घरपाळा (Property Tax) भरण्याची सुविधा.</p></div>
+    <div class="card"><h3>जन्म व मृत्यू दाखला</h3><p>जन्म व मृत्यू प्रमाणपत्र मिळवा.</p></div>
+    <div class="card"><h3>विवाह नोंदणी</h3><p>विवाह नोंदणीसाठी अर्ज करा.</p></div>
+    <div class="card"><h3>अनुदाने व योजना</h3><p>सरकारी योजना व अनुदानासाठी माहिती व अर्ज.</p></div>
+    <div class="card"><h3>ग्रामसभा</h3><p>ग्रामसभेची माहिती, ठराव व कार्यवाही.</p></div>
+    <div class="card"><h3>बजेट व खर्च</h3><p>ग्रामपंचायतीचे वार्षिक बजेट व खर्च तपशील.</p></div>
+    <div class="card"><h3>तक्रार नोंदणी</h3><p>ऑनलाइन तक्रार नोंदविण्याची सुविधा.</p></div>
+    <div class="card"><h3>स्थानिक सेवा</h3><p>वीज, स्वच्छता, रस्ते व इतर सेवांची माहिती.</p></div>
+  </section>
+
+  <footer>
+    <p>© 2025 Digital Grampanchayat. सर्व हक्क राखीव.</p>
+    <div class="floating"></div>
+    <div class="floating"></div>
+    <div class="floating"></div>
+  </footer>
+</body>
+</html>
+
